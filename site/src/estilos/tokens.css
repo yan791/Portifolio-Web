@@ -1,0 +1,23 @@
+:root {
+  /* base escura com seções claras alternadas (referência do vídeo) */
+  --preto: #0b0b0d;
+  --preto-2: #141418;
+  --preto-3: #1e1e24;
+  --branco: #f5f5f7;
+  --cinza: #a1a1aa;
+  --cinza-2: #6b6b76;
+  --linha: rgba(255, 255, 255, 0.12);
+  --rosa: #ff4fd8;
+  --roxo: #8b5cf6;
+  --laranja: #ff9f43;
+  --gradiente: linear-gradient(90deg, var(--rosa), var(--roxo) 50%, var(--laranja));
+  --whats: #25d366;
+
+  /* tipografia */
+  --display: 'Inter Tight Variable', 'Inter Variable', system-ui, sans-serif;
+  --fonte: 'Inter Variable', system-ui, sans-serif;
+
+  --margem: clamp(18px, 4vw, 64px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}

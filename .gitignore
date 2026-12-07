@@ -1,0 +1,6 @@
+# material bruto (gravações, fotos pessoais para o avatar) fica fora do repositório
+/material/
+node_modules/
+dist/
+site/ferramentas/shots/
+.DS_Store
