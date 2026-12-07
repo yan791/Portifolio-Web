@@ -70,7 +70,7 @@ export function Capa({ personal }) {
     <div ref={raiz}>
       <section id="inicio" className="capa">
         <div className="capa__titulo-camada">
-          <h1 className="capa__titulo" ref={titulo} aria-label="Hi, I'm Yan. Yan Nunes, desenvolvedor de sites">
+          <h1 className="capa__titulo" ref={titulo} aria-label="Hi, I'm Yan. Yan Nunes, desenvolvedor de soluções digitais">
             <span aria-hidden="true">HI,</span> <span aria-hidden="true">I’M YAN</span>
           </h1>
         </div>
@@ -98,9 +98,7 @@ export function Capa({ personal }) {
         <div className="capa__lado capa__lado--esq">
           <div className="capa__surge">
             {para && <p className="capa__para">Apresentação para {para}</p>}
-            <p className="capa__intro">
-              Desenvolvedor de sites apaixonado por criar projetos ousados e memoráveis <span aria-hidden="true">💻</span>
-            </p>
+            <p className="capa__intro">Desenvolvedor de soluções digitais, aplicações e experiências tecnológicas.</p>
           </div>
         </div>
 
