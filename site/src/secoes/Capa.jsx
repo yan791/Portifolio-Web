@@ -2,16 +2,14 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import { projetos } from '../dados/projetos'
 import { linkWhatsApp, mensagemInicial } from '../lib/whatsapp'
+import { Pilula } from '../componentes/Pilula'
 import './capa.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
 const BASE = import.meta.env.BASE_URL
 
-// Os 5 projetos da faixa, na ordem escolhida pelo Yan
-const DESTAQUES = ['livi', 'premier', 'arquivo', 'sola', 'matheus'].map((s) => projetos.find((p) => p.slug === s))
 
 export function Capa({ personal }) {
   const { para } = personal
@@ -40,14 +38,6 @@ export function Capa({ personal }) {
       gsap.to('.capa__avatar', { yPercent: 18, scale: 0.82, ease: 'none', scrollTrigger: st })
       gsap.to('.capa__lado', { y: -90, autoAlpha: 0, ease: 'none', scrollTrigger: { ...st, end: '55% top' } })
 
-      gsap.from('.marcas li', {
-        y: 26,
-        opacity: 0,
-        stagger: 0.07,
-        duration: 0.9,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: '.marcas', start: 'top 92%' },
-      })
     }, raiz)
 
     // a cabeça acompanha o mouse com inclinação 3D
@@ -75,7 +65,6 @@ export function Capa({ personal }) {
   }, [])
 
   const whats = linkWhatsApp(mensagemInicial(para))
-  const galeria = [...DESTAQUES, ...DESTAQUES]
 
   return (
     <div ref={raiz}>
@@ -117,50 +106,9 @@ export function Capa({ personal }) {
 
         <div className="capa__lado capa__lado--dir">
           <div className="capa__surge">
-            <a className="pilula" href={whats} target="_blank" rel="noopener">
-              <span>Fale comigo</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="vitrine" className="vitrine" aria-label="Projetos para fins ilustrativos">
-        <p className="vitrine__rotulo">Projetos para fins ilustrativos</p>
-        <ul className="marcas">
-          {DESTAQUES.map((p) => (
-            <li key={p.slug}>
-              <a className="marca" href={p.url} target="_blank" rel="noopener">
-                {p.nome}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="galeria" aria-label="Galeria de projetos">
-          <div className="galeria__trilho">
-            {galeria.map((p, i) => {
-              const original = i < DESTAQUES.length
-              return (
-                <a
-                  key={`${p.slug}-${i}`}
-                  className="galeria__item"
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener"
-                  tabIndex={original ? 0 : -1}
-                  aria-hidden={!original}
-                  style={{ '--c': p.cor }}
-                >
-                  <img src={`${BASE}projetos/${p.slug}/capa.webp`} alt={original ? `Site ${p.nome}` : ''} loading="lazy" decoding="async" width="960" height="600" />
-                  <span className="galeria__nome">
-                    {p.nome} <em>{p.tipo}</em>
-                  </span>
-                </a>
-              )
-            })}
+            <Pilula href={whats} target="_blank" rel="noopener">
+              Fale comigo
+            </Pilula>
           </div>
         </div>
       </section>

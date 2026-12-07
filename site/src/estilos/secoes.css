@@ -1,0 +1,79 @@
+/* peças comuns às seções depois da capa */
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+.rotulo::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradiente);
+}
+
+/* títulos gigantes no estilo da capa (Inter Tight 900) */
+.titulo-secao {
+  font-family: var(--display);
+  font-size: clamp(54px, 10.4vw, 200px);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.titulo-secao .letra-mask,
+.titulo-secao .linha-mask {
+  padding-top: 0.1em;
+  margin-top: -0.1em;
+}
+/* cromado, como o PROJECTS do vídeo: o degradê vai em cada letra (o título é dividido em letras) */
+.titulo-cromo {
+  --cromo: linear-gradient(180deg, #ffffff 0%, #e4e4ec 34%, #8a8a98 50%, #3c3c46 54%, #c9c9d4 70%, #f4f4f8 100%);
+  color: #e4e4ec;
+}
+.titulo-cromo .letra {
+  background: var(--cromo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+}
+
+/* bolha do cursor: rótulo que segue o mouse sobre blocos clicáveis */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--preto);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 0.45s var(--ease);
+  mix-blend-mode: normal;
+}
+.cursor--ver {
+  scale: 1;
+}
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

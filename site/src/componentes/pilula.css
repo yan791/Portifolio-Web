@@ -1,0 +1,65 @@
+/* botão em pílula com borda em degradê que gira (o giro roda na placa de vídeo) */
+.pilula {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px 0 26px;
+  border-radius: 999px;
+  background: var(--preto);
+  color: var(--branco);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: box-shadow 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.pilula--clara {
+  background: var(--branco);
+  color: var(--preto);
+}
+.pilula__anel {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pilula__giro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, var(--rosa), var(--roxo), var(--laranja), var(--rosa));
+  animation: pilula-gira 4s linear infinite;
+  will-change: transform;
+}
+@keyframes pilula-gira {
+  to { transform: rotate(360deg); }
+}
+.pilula svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.5s var(--ease);
+}
+.pilula:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px -8px rgba(255, 79, 216, 0.55), 0 0 30px -6px rgba(139, 92, 246, 0.6);
+}
+.pilula:hover svg {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 820px) {
+  .pilula {
+    height: 46px;
+  }
+}

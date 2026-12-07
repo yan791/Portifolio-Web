@@ -9,11 +9,11 @@ const BASE = import.meta.env.BASE_URL
 
 // Ilha flutuante (base: Watermelon UI navigation-5) com a "luz" que segue o link
 // (padrão tubelight do 21st.dev). O deslize da luz usa mola do anime.js.
-// Sobre e Serviços levam à faixa de projetos até essas seções existirem.
 const LINKS = [
-  { rotulo: 'Sobre', alvo: '#vitrine' },
-  { rotulo: 'Serviços', alvo: '#vitrine' },
-  { rotulo: 'Projetos', alvo: '#vitrine' },
+  { rotulo: 'Sobre', alvo: '#sobre' },
+  { rotulo: 'Serviços', alvo: '#servicos' },
+  { rotulo: 'Projetos', alvo: '#projetos' },
+  { rotulo: 'Contato', alvo: '#contato' },
 ]
 
 export function Navegacao({ para }) {
@@ -53,7 +53,7 @@ export function Navegacao({ para }) {
   const ir = (alvo) => (e) => {
     e.preventDefault()
     setAberto(false)
-    rolarPara(alvo, { offset: -90 })
+    rolarPara(alvo, { offset: alvo === '#projetos' ? -10 : 0 })
   }
 
   return (
@@ -87,11 +87,6 @@ export function Navegacao({ para }) {
                 </a>
               </li>
             ))}
-            <li>
-              <a href={whats} target="_blank" rel="noopener" onPointerEnter={mover} onFocus={mover} onBlur={sair}>
-                Contato
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -115,9 +110,6 @@ export function Navegacao({ para }) {
             {l.rotulo}
           </a>
         ))}
-        <a href={whats} target="_blank" rel="noopener" tabIndex={aberto ? 0 : -1} style={{ '--i': LINKS.length }}>
-          Contato
-        </a>
       </div>
     </header>
   )
