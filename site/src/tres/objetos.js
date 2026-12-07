@@ -1,4 +1,4 @@
-// Objetos 3D flutuantes (como o coração e a gota cromada do vídeo de referência).
+// Objetos 3D flutuantes (como a gota cromada do vídeo de referência).
 // Material "matcap": o reflexo é uma imagem pintada em canvas, então não há mapa de ambiente
 // para calcular nem sombreador pesado. Prepara em milissegundos e roda leve.
 import * as THREE from 'three'
@@ -52,22 +52,25 @@ function matcap({ base, claro, escuro, borda, cromo = false }) {
 
 const MATERIAIS = {
   cromo: () => matcap({ cromo: true, borda: 'rgba(200,190,255,0.85)' }),
-  vermelho: () => matcap({ claro: '#ffb3c1', base: '#ff2d55', escuro: '#4a0010', borda: 'rgba(255,160,200,0.9)' }),
+  laranja: () => matcap({ claro: '#ffe6c4', base: '#ff9f43', escuro: '#5a1f00', borda: 'rgba(255,79,216,0.9)' }),
   degrade: () => matcap({ claro: '#ffd0f4', base: '#b84dff', escuro: '#1f0844', borda: 'rgba(255,159,67,0.95)' }),
   roxo: () => matcap({ claro: '#e6dcff', base: '#7c4dff', escuro: '#160a3d', borda: 'rgba(255,79,216,0.9)' }),
 }
 
-function coracao() {
-  const s = new THREE.Shape()
-  s.moveTo(0, -0.9)
-  s.bezierCurveTo(-0.15, -0.72, -1.05, -0.2, -1.05, 0.32)
-  s.bezierCurveTo(-1.05, 0.82, -0.55, 1.02, -0.25, 0.86)
-  s.bezierCurveTo(-0.1, 0.78, 0, 0.62, 0, 0.55)
-  s.bezierCurveTo(0, 0.62, 0.1, 0.78, 0.25, 0.86)
-  s.bezierCurveTo(0.55, 1.02, 1.05, 0.82, 1.05, 0.32)
-  s.bezierCurveTo(1.05, -0.2, 0.15, -0.72, 0, -0.9)
-  const g = new THREE.ExtrudeGeometry(s, { depth: 0.36, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.22, bevelSegments: 12, curveSegments: 32 })
-  g.center()
+// estrela de quatro pontas (o brilho ✦ usado como símbolo de IA), "estufada" como um emoji 3D:
+// uma esfera esticada no contorno da estrela, mais gorda no meio e afinando nas pontas
+function brilho() {
+  const p = 0.56 // quanto menor, mais finas as pontas
+  const raio = (t) => (Math.abs(Math.cos(t)) ** p + Math.abs(Math.sin(t)) ** p) ** (-1 / p)
+  const minimo = raio(Math.PI / 4)
+  const g = new THREE.IcosahedronGeometry(1, 40)
+  const pos = g.attributes.position
+  const v = new THREE.Vector3()
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).normalize()
+    const r = raio(Math.atan2(v.y, v.x))
+    pos.setXYZ(i, v.x * r, v.y * r, v.z * 0.46 * (minimo / r) ** 0.45)
+  }
   g.computeVertexNormals()
   return g
 }
@@ -95,7 +98,7 @@ function respingo() {
 const PECAS = {
   sobre: [
     { geo: respingo, mat: 'cromo', pos: [-0.86, 0.58], posCel: [-0.98, 0.84], escala: 0.8, prof: 1.2, giro: [0.2, 0.35] },
-    { geo: coracao, mat: 'vermelho', pos: [-0.84, -0.6], posCel: [-0.92, -0.9], escala: 0.6, prof: 0.8, giro: [0.1, -0.5], inclina: 0.15 },
+    { geo: brilho, mat: 'laranja', pos: [-0.88, -0.6], posCel: [-0.92, -0.9], escala: 0.62, prof: 0.8, giro: [0.35, -0.3], inclina: 0.15 },
     { geo: () => new THREE.TorusKnotGeometry(0.62, 0.22, 220, 32), mat: 'degrade', pos: [0.95, 0.1], posCel: [1.0, 0.62], escala: 0.78, prof: 1.5, giro: [0.3, 0.25] },
   ],
   contato: [

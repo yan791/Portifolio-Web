@@ -20,9 +20,10 @@ export function Contato({ para }) {
   const [mensagem, setMensagem] = useState('')
   usarObjetos(canvas, raiz, 'contato', 3200)
 
+  const apresentacao =
+    `${nome.trim() ? `Sou ${nome.trim()}` : 'Tudo bem?'}` + `${empresa.trim() ? `${nome.trim() ? ', da' : ' Sou da'} ${empresa.trim()}` : ''}`
   const texto =
-    `Oi, Yan! ${nome.trim() ? `Sou ${nome.trim()}` : 'Tudo bem?'}` +
-    `${empresa.trim() ? `${nome.trim() ? ', da' : ' Sou da'} ${empresa.trim()}` : ''}.` +
+    `Oi, Yan! ${apresentacao}${apresentacao.endsWith('?') ? '' : '.'}` +
     ` ${mensagem.trim() || 'Quero conversar sobre um site para a minha empresa.'}`
 
   useEffect(() => {

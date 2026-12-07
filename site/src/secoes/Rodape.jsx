@@ -5,8 +5,6 @@ import { linkWhatsApp, mensagemInicial } from '../lib/whatsapp'
 import { rolarPara } from '../lib/rolagem'
 import './rodape.css'
 
-// cores das letras 3D do nome (as do degradê da capa e mais duas de apoio)
-const CORES = ['#ff4fd8', '#8b5cf6', '#ff9f43', '#2fd3ff', '#c6ff3d', '#ff4fd8', '#8b5cf6', '#ff9f43', '#2fd3ff']
 const NOME = 'YAN NUNES'
 
 export function Rodape({ para }) {
@@ -75,7 +73,7 @@ export function Rodape({ para }) {
           c === ' ' ? (
             <span key={i} className="rodape__espaco" aria-hidden="true" />
           ) : (
-            <span key={i} className="rodape__letra" style={{ '--cor': CORES[i] }} onPointerEnter={pular} aria-hidden="true">
+            <span key={i} className="rodape__letra" onPointerEnter={pular} aria-hidden="true">
               {c}
             </span>
           ),

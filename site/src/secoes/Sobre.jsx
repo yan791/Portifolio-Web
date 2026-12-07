@@ -75,9 +75,11 @@ export function Sobre({ para }) {
         <p className="rotulo">Quem desenvolve</p>
         <h2 className="titulo-secao sobre__titulo">About me</h2>
         <p className="sobre__texto">
-          Sou o <em>Yan Nunes</em>, desenvolvedor de sites em Recife. Estudo Ciência da Computação na CESAR School e crio <em>sites</em>,{' '}
-          <em>lojas virtuais</em> e <em>experiências interativas</em> para empresas. Gosto de entender o negócio antes de escrever a primeira linha
-          de código: a identidade, o público e o que o site precisa resolver. Do primeiro contato à entrega, você fala <em>direto comigo</em>.
+          Sou <em>Yan Nunes</em>, desenvolvedor de <em>soluções digitais</em>. Estudo Ciência da Computação na CESAR School e desenvolvo{' '}
+          <em>aplicações</em>, <em>sistemas</em>, <em>agentes de IA</em>, <em>sites</em> e <em>experiências interativas</em> para transformar
+          ideias e necessidades de negócio em soluções reais. Acredito que um bom projeto começa antes da primeira linha de código. Por isso, procuro
+          entender o negócio, sua identidade, seu público e, principalmente, o problema que precisa ser resolvido. Assim, cada solução é pensada para
+          ter propósito, funcionalidade e gerar valor. Do primeiro contato à entrega, você fala <em>diretamente comigo</em>!
         </p>
         <ul className="sobre__fatos">
           {FATOS.map((f) => (

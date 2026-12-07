@@ -11,6 +11,8 @@
   --roxo: #8b5cf6;
   --laranja: #ff9f43;
   --gradiente: linear-gradient(90deg, var(--rosa), var(--roxo) 50%, var(--laranja));
+  /* destaque neutro em textos: prata (mesmo tom do nome no rodapé) */
+  --prata: linear-gradient(180deg, #ffffff 0%, #e4e4ea 42%, #9c9ca8 100%);
   --whats: #25d366;
 
   /* tipografia */

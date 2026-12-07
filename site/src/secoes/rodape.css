@@ -25,7 +25,7 @@
   letter-spacing: -0.035em;
 }
 .rodape__frase span {
-  background: var(--gradiente);
+  background: var(--prata);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -60,7 +60,7 @@
   transform: translate(2px, -2px);
 }
 
-/* nome gigante em letras 3D coloridas (sombra empilhada = profundidade) */
+/* nome gigante em letras 3D neutras, tom de prata (sombra empilhada = profundidade) */
 .rodape__nome {
   display: flex;
   justify-content: center;
@@ -73,6 +73,7 @@
   user-select: none;
 }
 .rodape__letra {
+  --cor: #e6e6ea;
   display: inline-block;
   color: var(--cor);
   text-shadow:
