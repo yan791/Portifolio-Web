@@ -25,8 +25,6 @@ export const projetos = [
       'Contas de cliente com histórico de pedidos',
     ],
     parceria: 'Em parceria com Arthur Queiroz',
-    url: 'https://livibylm.com.br/',
-    endereco: 'livibylm.com.br',
   },
   {
     slug: 'premier',
@@ -43,8 +41,6 @@ export const projetos = [
       'Acervo com filtro e a foto original de cada peça',
       'Sacola que fecha o pedido no WhatsApp',
     ],
-    url: 'https://yan791.github.io/loja_premiere/',
-    endereco: 'yan791.github.io/loja_premiere',
   },
   {
     slug: 'sola',
@@ -61,8 +57,6 @@ export const projetos = [
       'Tênis fotorrealistas recortados por script em Python',
       'Sacola e pedido finalizado no WhatsApp',
     ],
-    url: 'https://yan791.github.io/modelo_loja_tenis/',
-    endereco: 'yan791.github.io/modelo_loja_tenis',
   },
   {
     slug: 'arquivo',
@@ -79,8 +73,6 @@ export const projetos = [
       'Camisas com volume real, montadas a partir de duas fotos',
       'Painel da peça com tamanho, medidas e sacola',
     ],
-    url: 'https://yan791.github.io/loja-modelo-arquivo/',
-    endereco: 'yan791.github.io/loja-modelo-arquivo',
   },
   {
     slug: 'ioma',
@@ -97,8 +89,6 @@ export const projetos = [
       'Antes e depois com controle de arrastar',
       'Agendamento que monta a mensagem do WhatsApp',
     ],
-    url: 'https://yan791.github.io/site_ioma/',
-    endereco: 'yan791.github.io/site_ioma',
   },
   {
     slug: 'matheus',
@@ -115,8 +105,6 @@ export const projetos = [
       'Dente modelado em código, com vista por dentro do implante',
       'Avaliações do Google e convite para consulta',
     ],
-    url: 'https://yan791.github.io/site_matheusjansen/',
-    endereco: 'yan791.github.io/site_matheusjansen',
   },
   {
     slug: 'volts',
@@ -133,8 +121,6 @@ export const projetos = [
       'Camisa em 3D com cores e modelos',
       'Programas, estrutura e como chegar com vídeos reais',
     ],
-    url: 'https://yan791.github.io/site_volts/',
-    endereco: 'yan791.github.io/site_volts',
   },
   {
     slug: 'cm3',
@@ -151,8 +137,6 @@ export const projetos = [
       'Área do aluno com login e agendamento',
       'Painel do administrador com API em Flask',
     ],
-    url: 'https://yan791.github.io/site_CM3/',
-    endereco: 'yan791.github.io/site_CM3',
   },
   {
     slug: 'dr-notebook',
@@ -169,8 +153,6 @@ export const projetos = [
       'Ficha do defeito montada na hora',
       'Páginas de cada serviço preparadas para o Google',
     ],
-    url: 'https://yan791.github.io/dr-notebook/',
-    endereco: 'yan791.github.io/dr-notebook',
   },
   {
     slug: 'jv',
@@ -187,8 +169,6 @@ export const projetos = [
       'Aparelhos com fotos tratadas e cores reais',
       'Pedido montado e enviado pelo WhatsApp',
     ],
-    url: 'https://yan791.github.io/site_jvimports/',
-    endereco: 'yan791.github.io/site_jvimports',
   },
 ]
 

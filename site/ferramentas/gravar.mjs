@@ -1,7 +1,7 @@
 // Grava os sites no ar para a vitrine de projetos.
 // Uso: node ferramentas/gravar.mjs [celular|computador] [slug ...]
 // Saída bruta (fora do git): ../material/gravacoes/<slug>/<tipo>.webm
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { abrir, esperar, rolarAte, rodar } from './navegador.mjs'
 
@@ -25,18 +25,8 @@ async function descerCelular(page, telas = [0.9, 0.9, 0.9]) {
   }
 }
 
-const sites = {
-  livi: { url: 'https://livibylm.com.br/', antes: 4200 },
-  premier: { url: 'https://yan791.github.io/loja_premiere/', antes: 3800 },
-  sola: { url: 'https://yan791.github.io/modelo_loja_tenis/?teste', antes: 5200, pronto: '.fase-pronto' },
-  arquivo: { url: 'https://yan791.github.io/loja-modelo-arquivo/?teste', antes: 6000, pronto: '.fase-pronto' },
-  'dr-notebook': { url: 'https://yan791.github.io/dr-notebook/', antes: 4000 },
-  ioma: { url: 'https://yan791.github.io/site_ioma/', antes: 3000 },
-  volts: { url: 'https://yan791.github.io/site_volts/?animacoes', antes: 3000 },
-  jv: { url: 'https://yan791.github.io/site_jvimports/', antes: 3500 },
-  matheus: { url: 'https://yan791.github.io/site_matheusjansen/', antes: 3500 },
-  cm3: { url: 'https://yan791.github.io/site_CM3/', antes: 3000 },
-}
+// endereços dos sites gravados: ficam em ../material/gravacoes/sites.json (fora do git)
+const sites = JSON.parse(readFileSync(new URL('sites.json', raiz), 'utf8'))
 
 // roteiros especiais
 const roteiros = {

@@ -117,19 +117,13 @@ export function Projetos({ para }) {
               <span className="cartao__tipo">
                 {p.tipo} · {p.onde}
               </span>
-              <a className="cartao__ver" href={p.url} target="_blank" rel="noopener">
-                Ver site
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
             </header>
 
             <div className="cartao__bento">
-              <a className="bloco bloco--tela" href={p.url} target="_blank" rel="noopener" data-cursor="Ver site">
+              <div className="bloco bloco--tela">
                 <Video src={midia(p.slug, 'computador.mp4')} poster={midia(p.slug, 'capa.webp')} rotulo={`Gravação do site ${p.nome} no computador`} />
                 <span className="bloco__etiqueta">Computador</span>
-              </a>
+              </div>
               <div className="bloco bloco--celular">
                 <Video src={midia(p.slug, 'celular.mp4')} poster={midia(p.slug, 'capa-celular.webp')} rotulo={`Gravação do site ${p.nome} no celular`} />
                 <span className="bloco__etiqueta">Celular</span>
